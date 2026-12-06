@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1q5hunz" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.53.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+  <decision id="alidate_payload_decision" name="validate_payload_decision">
+    <variable id="Variable_1" name="validate_payload_decision" typeRef="Any" />
+    <decisionTable id="DecisionTable_0piz5yx" hitPolicy="FIRST">
+      <input id="Input_1" label="Session Valid">
+        <inputExpression id="InputExpression_1" typeRef="boolean">
+          <text>isSessionValid</text>
+        </inputExpression>
+      </input>
+      <input id="InputClause_1r97o1b" label="Email">
+        <inputExpression id="LiteralExpression_05eherl" typeRef="string">
+          <text>payload.email</text>
+        </inputExpression>
+      </input>
+      <input id="InputClause_0c14p4g" label="Name">
+        <inputExpression id="LiteralExpression_0rg1ruf" typeRef="string">
+          <text>payload.name</text>
+        </inputExpression>
+      </input>
+      <input id="InputClause_0r9x9c5" label="Mobile Number">
+        <inputExpression id="LiteralExpression_098a74e" typeRef="string">
+          <text>payload.mobile_number</text>
+        </inputExpression>
+      </input>
+      <output id="OutputClause_01mdjf2" label="Is Valid" name="isPayloadValid" typeRef="boolean" />
+      <output id="OutputClause_0ybp6t3" label="Error Message" name="serverError" typeRef="string" />
+      <rule id="DecisionRule_11q2v1j">
+        <inputEntry id="UnaryTests_0vg5v8h">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0mu4ob9">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0gdbnpp">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_138bvy7">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0v4t1bj">
+          <text>false</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0kn7qqk">
+          <text>"Invalid or session expired"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0jv3x9r">
+        <inputEntry id="UnaryTests_1eu0z0d">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0m2ryp9">
+          <text>? = null or trim(?) = ""</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_12vleco">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_021mqkp">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0dzr1to">
+          <text>false</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1mbxw8b">
+          <text>"Email is required"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_020hwx5">
+        <inputEntry id="UnaryTests_0dgq6ri">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0tnh52s">
+          <text>not(matches(?, "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"))</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0cwvfqu">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1oqidrq">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1xdx3m2">
+          <text>false</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1ehb7yb">
+          <text>"Invalid email format"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1ne8ubv">
+        <inputEntry id="UnaryTests_08hexpz">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1to7ii6">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_185qyyq">
+          <text>? = null or string length(trim(?)) &lt; 2</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1o802cc">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_04wzpyh">
+          <text>false</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_05rsa6t">
+          <text>"Name must be at least 2 characters"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1ydxh9m">
+        <description></description>
+        <inputEntry id="UnaryTests_08fpxoc">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0zqui2q">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0w7a4mm">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0k1xp74">
+          <text>? = null or not(matches(?, "^\\+[1-9]\\d{1,14}$"))</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0tdhotk">
+          <text>false</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1769jyg">
+          <text>"Invalide mobil number"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1bir26z">
+        <inputEntry id="UnaryTests_01hsrrr">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1fknqze">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_166i4we">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1y5jzuz">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_11wommc">
+          <text>true</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0936mp5">
+          <text>""</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape id="Decision_167shxk_di" dmnElementRef="alidate_payload_decision">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

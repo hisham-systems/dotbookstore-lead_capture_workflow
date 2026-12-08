@@ -75,5 +75,5 @@ propose implementing the process demonstrated by the below BPMN diagram:
 
 ## 5. Data Validation Plan
 The data validation rules are fully specified by the DMN (decision model &
-notation) models found attached.
+notation) models found attached under `models/src/`.
 Please use a tool like Camunda Modeller to view them.

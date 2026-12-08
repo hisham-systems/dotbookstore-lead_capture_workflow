@@ -25,16 +25,17 @@ very technologies they are built on: HTML, CSS, and browsers' web engines.
 
 ## 2. GET vs POST Requests
 
-In order for the website to collect user data and send it through the
-network back to the serve, it has to respond to user actions and make an HTTP
-(Hypertext Transfer Protocol) requests to instruct the web server
-to handle the data payload properly. While the GET HTTP command is used to fetch
-data from the server for presentation to the user on the browser, or other use
-cases, as it is the
+In order for the website to collect user data and send it through the network
+back to the serve, it has to respond to user actions and make an HTTP (Hypertext
+Transfer Protocol) requests to instruct the web server to handle the data
+payload properly.
+
+While the GET HTTP command is used to fetch data from the server for
+presentation to the user on the browser, or other use cases, as it is the
 current case with the website, the POST command is rather used to instruct the
-web server that the data sent shall be created as a resource, or used to
-modify a resource already existing, possibly via a simple
-script, a more complex service, or even a database.
+web server that the data sent shall be created as a resource, or used to modify
+a resource already existing, possibly via a simple script, a more complex
+service, or even a database.
 
 The interested reader should read :https://blog.postman.com/get-vs-post/ or any
 similar reading for further technical explanations.
